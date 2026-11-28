@@ -1,5 +1,8 @@
 <h2 class="header text-center">About Me</h2>
-<section class="frontend-portfolio" @fadeIn>
+<p *ngIf="dataLoadError" class="text-danger text-center">
+  Unable to load profile details right now.
+</p>
+<section class="frontend-portfolio">
   <div class="location">
     <h5 [innerHTML]="getSafeHtml(details.title)"></h5>
     Currently based in Vilnius, Lithuania — open to relocate

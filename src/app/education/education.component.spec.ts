@@ -1,4 +1,7 @@
+/// <reference types="jasmine" />
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { EducationComponent } from './education.component';
 
@@ -8,7 +11,7 @@ describe('EducationComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [EducationComponent]
+      imports: [EducationComponent, HttpClientTestingModule]
     });
     fixture = TestBed.createComponent(EducationComponent);
     component = fixture.componentInstance;

@@ -1,8 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PortfollioServiceService } from '../portfollio-service.service';
 
 @Component({
   selector: 'app-display-all-skills',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './display-all-skills.component.html',
   styleUrls: ['./display-all-skills.component.css']
 })
@@ -15,7 +18,10 @@ export class DisplayAllSkillsComponent {
   secondaryExpanded: boolean = true;
   learningExpanded: boolean = true;
 
-  constructor(private service: PortfollioServiceService) { }
+  constructor(
+    private service: PortfollioServiceService,
+    private changeDetectorRef: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     this.service.getAllSkills().subscribe((response) => {
@@ -23,9 +29,11 @@ export class DisplayAllSkillsComponent {
       if (this.skills.length == 0) {
         this.errorMsg = 'No skills found'
       }
+      this.changeDetectorRef.markForCheck();
     },
       error => {
         this.errorMsg = 'Unable to fetch skills'
+        this.changeDetectorRef.markForCheck();
       });
   }
 

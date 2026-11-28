@@ -20,4 +20,6 @@
     <!-- <a class="nav-link" routerLink="/add-skill" routerLinkActive="active">Add New Skill</a> -->
   </div>
 </nav>
-<div style="margin-top: 8%;"><router-outlet></router-outlet></div>
+<div class="route-container" [class.route-enter]="isRouteEntering">
+  <router-outlet (activate)="onRouteActivate()"></router-outlet>
+</div>

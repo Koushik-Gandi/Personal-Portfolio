@@ -1,4 +1,7 @@
+/// <reference types="jasmine" />
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { DisplayAllSkillsComponent } from './display-all-skills.component';
 
@@ -8,7 +11,7 @@ describe('DisplayAllSkillsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DisplayAllSkillsComponent]
+      imports: [DisplayAllSkillsComponent, HttpClientTestingModule]
     });
     fixture = TestBed.createComponent(DisplayAllSkillsComponent);
     component = fixture.componentInstance;

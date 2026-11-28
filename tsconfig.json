@@ -13,10 +13,12 @@
     "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
+    "types": [
+      "jasmine"
+    ],
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,

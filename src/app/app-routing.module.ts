@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { ExperienceComponent } from './experience/experience.component';
 import { AddSkillComponent } from './add-skill/add-skill.component';
@@ -7,19 +6,13 @@ import { DisplayAllSkillsComponent } from './display-all-skills/display-all-skil
 import { EducationComponent } from './education/education.component';
 import { WelcomeComponent } from './welcome/welcome.component';
 
-const routes: Routes = [
-  { path: '', component: WelcomeComponent, title: 'Welcome' },
-  { path: 'welcome', component: WelcomeComponent, title: 'Welcome' },
-  { path: 'about', title: 'About', component: HomeComponent },
-  { path: 'experience', title: 'Experience', component: ExperienceComponent },
-  { path: 'add-skill', title: 'Add Skill', component: AddSkillComponent },
-  { path: 'technical-skills', title: 'Skills', component: DisplayAllSkillsComponent },
-  { path: 'education', title: 'Education and Certifications', component: EducationComponent },
+export const routes: Routes = [
+  { path: '', component: WelcomeComponent, title: 'Welcome', data: { animation: 'WelcomePage' } },
+  { path: 'welcome', component: WelcomeComponent, title: 'Welcome', data: { animation: 'WelcomePage' } },
+  { path: 'about', title: 'About', component: HomeComponent, data: { animation: 'AboutPage' } },
+  { path: 'experience', title: 'Experience', component: ExperienceComponent, data: { animation: 'ExperiencePage' } },
+  { path: 'add-skill', title: 'Add Skill', component: AddSkillComponent, data: { animation: 'AddSkillPage' } },
+  { path: 'technical-skills', title: 'Skills', component: DisplayAllSkillsComponent, data: { animation: 'SkillsPage' } },
+  { path: 'education', title: 'Education and Certifications', component: EducationComponent, data: { animation: 'EducationPage' } },
   { path: '**', redirectTo: '/', pathMatch: 'full' }
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true })],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }

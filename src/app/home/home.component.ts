@@ -1,32 +1,47 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { PortfollioServiceService } from '../portfollio-service.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { animate, style, transition, trigger } from '@angular/animations';
 
 @Component({
   selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css'],
-  animations: [
-    trigger('fadeIn', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(10px)' }),
-        animate('450ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-      ])
-    ])
-  ]
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
 
-  details: any = { name: "", bio: "", linkedInUrl: "", email: "", github: "" };
+  details: any = {
+    title: '',
+    greeting: '',
+    intro: '',
+    frontendStory: '',
+    bridgeRole: '',
+    philosophy: '',
+    closing: '',
+    linkedInUrl: '',
+    email: '',
+    github: ''
+  };
+  dataLoadError = false;
 
   constructor(private service: PortfollioServiceService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
     this.service.getProfileData().subscribe((response) => {
-      this.details = response[0];
+      if (response.length > 0) {
+        this.details = response[0];
+      } else {
+        this.dataLoadError = true;
+      }
+      this.changeDetectorRef.markForCheck();
+    }, () => {
+      this.dataLoadError = true;
+      this.changeDetectorRef.markForCheck();
     });
   }
 

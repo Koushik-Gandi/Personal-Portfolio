@@ -30,7 +30,7 @@ export class PortfollioServiceService {
   }
 
   getProfileData(): Observable<any[]> {
-    return this.http.get<any[]>('assets/personalDetails.json'); 
+    return this.http.get<any[]>('assets/personalDetails.json');
   }
 
   getAllSkills(): Observable<any[]> {
