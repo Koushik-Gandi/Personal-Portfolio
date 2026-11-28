@@ -1,12 +1,22 @@
 [
-    {
-      "degree": "Bachelor of Technology: Computer Science Engineering.",
-      "institution": "VIDYA JYOTHI INSTITUTE OF TECHNOLOGY - Hyderabad Telangana India",
-      "year": "2015 - 2019"
+  {
+      "degree": "Claude Certified Architect-Foundations",
+      "institution": "Anthropic",
+      "year": "Nov 2026"
     },
-    {
+  {
+      "degree": "Claude Certified Developer-Foundations",
+      "institution": "Anthropic",
+      "year": "Nov 2026"
+    },
+  {
       "degree": "Az-900",
       "institution": "Microsoft",
       "year": "Jun 2022 - Present"
+    },  
+  {
+      "degree": "Bachelor of Technology: Computer Science Engineering.",
+      "institution": "VIDYA JYOTHI INSTITUTE OF TECHNOLOGY - Hyderabad Telangana India",
+      "year": "2015 - 2019"
     }
   ]
