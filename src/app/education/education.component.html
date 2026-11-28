@@ -1,4 +1,14 @@
 <h2 class="header text-center">Education</h2>
+<div *ngIf="isLoading" class="data-loading" role="status" aria-live="polite">
+  <span class="loading-spinner" aria-hidden="true"></span>
+  <span>Loading education...</span>
+</div>
+<p *ngIf="!isLoading && hasLoadError" class="data-error">
+  Unable to load education details right now.
+</p>
+<p *ngIf="!isLoading && !hasLoadError && educationList.length === 0" class="empty-message text-center">
+  No education details available.
+</p>
 <div class="education-section">
   <div *ngFor="let education of educationList" class="education-card">
     <div class="edu-icon">

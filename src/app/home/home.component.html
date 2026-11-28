@@ -1,7 +1,12 @@
 <h2 class="header text-center">About Me</h2>
-<p *ngIf="dataLoadError" class="text-danger text-center">
+<div *ngIf="isLoading" class="data-loading" role="status" aria-live="polite">
+  <span class="loading-spinner" aria-hidden="true"></span>
+  <span>Loading profile...</span>
+</div>
+<p *ngIf="!isLoading && dataLoadError" class="data-error">
   Unable to load profile details right now.
 </p>
+<ng-container *ngIf="!isLoading && !dataLoadError">
 <section class="frontend-portfolio">
   <div class="location">
     <h5 [innerHTML]="getSafeHtml(details.title)"></h5>
@@ -88,3 +93,4 @@
     </div>
   </div>
 </footer>
+</ng-container>

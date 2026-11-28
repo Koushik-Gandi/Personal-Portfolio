@@ -11,7 +11,9 @@ import { PortfollioServiceService } from '../portfollio-service.service';
 })
 export class EducationComponent {
 
-  educationList:any = [];
+  educationList: any[] = [];
+  isLoading = true;
+  hasLoadError = false;
 
   constructor(
     private service: PortfollioServiceService,
@@ -19,9 +21,17 @@ export class EducationComponent {
   ) { }
 
   ngOnInit(): void {
-    this.service.getEducationData().subscribe((response) => {
-      this.educationList = response;
-      this.changeDetectorRef.markForCheck();
-      }); 
+    this.service.getEducationData().subscribe({
+      next: (response) => {
+        this.educationList = response;
+        this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
+      },
+      error: () => {
+        this.hasLoadError = true;
+        this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
+      }
+    });
   }
 }

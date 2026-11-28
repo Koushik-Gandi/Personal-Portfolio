@@ -1,7 +1,13 @@
 <h2 class="header text-center">Skills</h2>
+<div *ngIf="isLoading" class="data-loading" role="status" aria-live="polite">
+  <span class="loading-spinner" aria-hidden="true"></span>
+  <span>Loading skills...</span>
+</div>
+<p *ngIf="!isLoading && errorMsg" class="data-error">{{ errorMsg }}</p>
 <div class="skill-section">
+  <ng-container *ngIf="!isLoading && !errorMsg">
   <!-- Proficient Skills Section -->
-  <div *ngIf="getPrimarySkills().length > 0; else noProficientSkills">
+  <div *ngIf="getPrimarySkills().length > 0">
     <h3 class="section-subtitle toggle-header" (click)="toggleSection('Primary')">
       <i class="bi" [ngClass]="expandedSection === 'Primary' ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
       Primary Skills
@@ -17,10 +23,9 @@
       </div>
     </div>
   </div>
-  <ng-template #noProficientSkills></ng-template>
   <br>
   <!-- Knowledgeable Skills Section -->
-  <div *ngIf="getSecondarySkills().length > 0; else noKnowledgeableSkills">
+  <div *ngIf="getSecondarySkills().length > 0">
     <h3 class="section-subtitle toggle-header" (click)="toggleSection('Secondary')">
       <i class="bi" [ngClass]="expandedSection === 'Secondary' ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
       Secondary Skills
@@ -36,9 +41,8 @@
       </div>
     </div>
   </div>
-  <ng-template #noKnowledgeableSkills></ng-template>
   <br>
-  <div *ngIf="getLearningSkills().length > 0; else noKnowledgeableSkills">
+  <div *ngIf="getLearningSkills().length > 0">
     <h3 class="section-subtitle toggle-header" (click)="toggleSection('Learning')">
       <i class="bi" [ngClass]="expandedSection === 'Learning' ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
       Learning Skills
@@ -54,10 +58,5 @@
       </div>
     </div>
   </div>
-  <ng-template #noKnowledgeableSkills></ng-template>
-
-  <!-- Error Message -->
-  <ng-template #skillsNotAvailable>
-    <h3 class="text-danger" #error>{{errorMsg}}</h3>
-  </ng-template>
+  </ng-container>
 </div>

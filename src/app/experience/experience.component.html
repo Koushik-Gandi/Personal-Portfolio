@@ -7,6 +7,16 @@
 
 <section *ngIf="selectedTab === 'experience'">
   <!-- <h2 class="header text-center">Experience</h2> -->
+  <div *ngIf="experienceLoading" class="data-loading" role="status" aria-live="polite">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span>Loading experience...</span>
+  </div>
+  <p *ngIf="!experienceLoading && experienceLoadError" class="data-error">
+    Unable to load experience details right now.
+  </p>
+  <p *ngIf="!experienceLoading && !experienceLoadError && experience.length === 0" class="empty-message">
+    No experience details available.
+  </p>
   <div *ngFor="let job of experience" class="experience-card">
     <h3>{{ job.role }} @ <span class="highlight">{{ job.company }}</span></h3>
     <span class="date-badge">{{ job.period }}</span>
@@ -23,7 +33,14 @@
 </section>
 
 <section *ngIf="selectedTab === 'projects'" class="projects-section">
-  <ng-container *ngIf="projects.length; else noProjects">
+  <div *ngIf="projectsLoading" class="data-loading" role="status" aria-live="polite">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span>Loading projects...</span>
+  </div>
+  <p *ngIf="!projectsLoading && projectsLoadError" class="data-error">
+    Unable to load projects right now.
+  </p>
+  <ng-container *ngIf="!projectsLoading && !projectsLoadError && projects.length">
     <div class="project-group">
       <div *ngFor="let project of projects" class="project-card">
         <div class="project-header">
@@ -45,7 +62,7 @@
     </div>
   </ng-container>
 
-  <ng-template #noProjects>
+  <ng-container *ngIf="!projectsLoading && !projectsLoadError && projects.length === 0">
     <p class="empty-message">No projects available yet.</p>
-  </ng-template>
+  </ng-container>
 </section>

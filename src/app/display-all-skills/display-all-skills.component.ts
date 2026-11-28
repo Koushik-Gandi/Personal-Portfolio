@@ -13,6 +13,7 @@ export class DisplayAllSkillsComponent {
 
   skills: any = [];
 
+  isLoading = true;
   errorMsg: string = '';
   primaryExpanded: boolean = true;
   secondaryExpanded: boolean = true;
@@ -24,17 +25,21 @@ export class DisplayAllSkillsComponent {
   ) { }
 
   ngOnInit(): void {
-    this.service.getAllSkills().subscribe((response) => {
-      this.skills = response;
-      if (this.skills.length == 0) {
-        this.errorMsg = 'No skills found'
-      }
-      this.changeDetectorRef.markForCheck();
-    },
-      error => {
-        this.errorMsg = 'Unable to fetch skills'
+    this.service.getAllSkills().subscribe({
+      next: (response) => {
+        this.skills = response;
+        if (this.skills.length === 0) {
+          this.errorMsg = 'No skills found';
+        }
+        this.isLoading = false;
         this.changeDetectorRef.markForCheck();
-      });
+      },
+      error: () => {
+        this.errorMsg = 'Unable to fetch skills';
+        this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
+      }
+    });
   }
 
   expandedSection: string | null = 'Primary';

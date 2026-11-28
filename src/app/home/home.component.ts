@@ -24,6 +24,7 @@ export class HomeComponent {
     email: '',
     github: ''
   };
+  isLoading = true;
   dataLoadError = false;
 
   constructor(private service: PortfollioServiceService,
@@ -32,16 +33,21 @@ export class HomeComponent {
   ) { }
 
   ngOnInit(): void {
-    this.service.getProfileData().subscribe((response) => {
-      if (response.length > 0) {
-        this.details = response[0];
-      } else {
+    this.service.getProfileData().subscribe({
+      next: (response) => {
+        if (response.length > 0) {
+          this.details = response[0];
+        } else {
+          this.dataLoadError = true;
+        }
+        this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
+      },
+      error: () => {
         this.dataLoadError = true;
+        this.isLoading = false;
+        this.changeDetectorRef.markForCheck();
       }
-      this.changeDetectorRef.markForCheck();
-    }, () => {
-      this.dataLoadError = true;
-      this.changeDetectorRef.markForCheck();
     });
   }
 

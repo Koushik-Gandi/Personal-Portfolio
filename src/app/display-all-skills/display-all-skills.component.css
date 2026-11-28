@@ -132,14 +132,6 @@
   opacity: 0.8;
 }
 
-/* Error Message */
-.text-danger {
-  display: flex;
-  justify-content: center;
-  height: 100vh;
-  background-color: #faf8f9;
-}
-
 /* Responsive Design */
 @media (max-width: 900px) {
   .skills-container {

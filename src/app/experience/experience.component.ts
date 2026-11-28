@@ -17,6 +17,10 @@ export class ExperienceComponent {
   selectedTab: 'experience' | 'projects' = 'experience';
   experience: Experience[] = [];
   projects: Project[] = [];
+  experienceLoading = true;
+  projectsLoading = true;
+  experienceLoadError = false;
+  projectsLoadError = false;
 
   constructor(private service: PortfollioServiceService,
     private sanitizer: DomSanitizer,
@@ -27,10 +31,13 @@ export class ExperienceComponent {
     this.service.getExperienceData().subscribe({
       next: (data) => {
         this.experience = data;
+        this.experienceLoading = false;
         this.changeDetectorRef.markForCheck();
       },
       error: (err) => {
         console.error('Error loading JSON data', err);
+        this.experienceLoading = false;
+        this.experienceLoadError = true;
         this.changeDetectorRef.markForCheck();
       }
     });
@@ -38,10 +45,13 @@ export class ExperienceComponent {
     this.service.getProjectsData().subscribe({
       next: (projects) => {
         this.projects = projects;
+        this.projectsLoading = false;
         this.changeDetectorRef.markForCheck();
       },
       error: (err) => {
         console.error('Error loading project data', err);
+        this.projectsLoading = false;
+        this.projectsLoadError = true;
         this.changeDetectorRef.markForCheck();
       }
     });
